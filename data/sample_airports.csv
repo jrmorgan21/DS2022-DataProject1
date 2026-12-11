@@ -1,0 +1,8 @@
+id,ident,type,name,elevation_ft,iso_country
+1,KAAA,large_airport,Alpha Intl,100,US
+2,KBBB,small_airport,Bravo Field,300,US
+3,KBBB,small_airport,Bravo Field,300,US
+4,KCCC,heliport,Charlie Heliport,50,US
+5,CYAA,medium_airport,Delta Regional,,CA
+6,XXXX,small_airport,Nowhere Strip,10,
+7,NAAA,small_airport,Namibia Strip,1000,NA

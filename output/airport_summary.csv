@@ -1,0 +1,4 @@
+iso_country,country_name,airport_count,avg_elevation_ft
+US,United States,2,200.0
+CA,Canada,1,
+NA,Namibia,1,1000.0
