@@ -61,7 +61,7 @@ docker run --rm \
     -v "$(pwd)/output:/app/output" \
     airports-etl
 ```
-(On Windows PowerShell, use `${PWD}` in place of `$(pwd)`.)
+(On Windows PowerShell, use `${PWD}` in place of `$(pwd)`, and put the command all on one line.)
 
 Run the automated tests inside the container. The command returns a non-zero
 exit status if any test fails:
