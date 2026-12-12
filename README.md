@@ -1,8 +1,8 @@
 # DS2022-DataProject1
 
 A containerized ETL pipeline that reads the OurAirports airport and country
-CSV files, cleans and joins them, and saves a per-country summary of airport
-counts and average elevation.
+CSV files, cleans and joins them, and saves a summary of airport counts and
+average elevation per country that is written to an output folder.
 
 ## Data source
 
@@ -18,22 +18,25 @@ transformation.
 
 1. **Extract** (`extract`): reads `airports.csv` and `countries.csv` as text.
    Missing-value detection is turned off so Namibia's country code `NA` is
-   not mistaken for a missing value.
+   not treated as a missing value and replaced.
 2. **Transform**
-   - `clean_airports`: removes duplicate airports (by `ident`), rejects rows
-     with no country code, keeps only large, medium, and small airports
-     (drops heliports, seaplane bases, closed airports, etc.), and converts
-     elevation to a number (blank values become missing).
+   - `clean_airports`: removes duplicate airports (by the `ident` column), 
+   rejects rows with no country code, keeps only large, medium, and small 
+   airports (drops non-standard airports), and converts elevation to a number
+   (blank values become missing).
    - `add_country_names`: joins airports to countries on the ISO country code.
    - `summarize`: counts airports and averages elevation per country.
 3. **Load** (`load`): writes `airport_summary.csv` to the output directory.
 
-Each run prints metrics: rows read, rows kept after cleaning, rows written,
+Each run prints metrics: rows read, rows rejected by cleaning, rows written,
 and elapsed seconds.
 
 ## Architecture
 
 ![Architecture diagram](assets/architecture.png)
+
+The input and output directories are mounted into the container, and the dashed
+box encloses all the code that runs inside the container.
 
 ## Requirements
 
@@ -53,9 +56,11 @@ Run the full pipeline on the sample data. The `output/` folder on your machine
 is mounted into the container, so the result remains after the container exits:
 
 ```bash
-docker run --rm -v "$(pwd)/output:/app/output" airports-etl
+docker run --rm \
+    -v "$(pwd)/data:/app/data:ro" \
+    -v "$(pwd)/output:/app/output" \
+    airports-etl
 ```
-
 (On Windows PowerShell, use `${PWD}` in place of `$(pwd)`.)
 
 Run the automated tests inside the container. The command returns a non-zero
@@ -68,7 +73,7 @@ docker run --rm airports-etl python -m pytest -v
 ## Output
 
 The result is saved to `output/airport_summary.csv` on the host. For the
-included sample data, the expected contents are:
+included sample data, the expected results are:
 
 ```
 iso_country,country_name,airport_count,avg_elevation_ft
@@ -94,11 +99,6 @@ Seven tests in `tests/test_pipeline.py` use the sample files in `data/`:
 | `test_load` | Saved file has the expected columns and values |
 | `test_run` | Full pipeline on the sample produces the expected final output |
 
-## Using the full dataset
-
-To run on the real files, download `airports.csv` and `countries.csv` from
-OurAirports, place them in `data/`, and change the file paths at the bottom of
-`src/pipeline.py`.
 
 ## Credits and license
 

@@ -1,3 +1,4 @@
+'''Run a simple ETL pipeline that summarizes airport data by country.'''
 import time
 from pathlib import Path
 
@@ -59,7 +60,7 @@ def run(airports_path, countries_path, output_dir):
     cleaned = clean_airports(airports)
     summary = summarize(add_country_names(cleaned, countries))
     out_path = load(summary, output_dir)
-    print(f"read={len(airports)} kept={len(cleaned)} "
+    print(f"read={len(airports)} rejected={len(airports) - len(cleaned)} "
           f"written={len(summary)} seconds={time.time() - start:.2f}")
     return out_path
 
